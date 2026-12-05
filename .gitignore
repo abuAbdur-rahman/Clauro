@@ -16,8 +16,6 @@ docs/dev-host.md
 # runtime and in .env files on dev machines only. The keychain test asserts
 # no key material reaches any other sink; this line keeps the dev fallback
 # out of git even if someone runs `git add .` on autopilot.
-.env
-.env.*
 
 # Harness scratch
 .openchamber/
@@ -27,3 +25,4 @@ docs/dev-host.md
 # not the app that produced it. Anchored to root so docs/spikes/ (where verdicts
 # live) stays tracked.
 /spikes/
+config.bat
