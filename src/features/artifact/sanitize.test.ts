@@ -149,13 +149,10 @@ describe("hardening pins (audit 14, NIT: untested vectors)", () => {
   });
 
   it("pins the installed DOMPurify version so a range bump is a reviewed act", async () => {
-    // package.json declares `^3.4.16`; without this pin a lockfile refresh can
-    // move the sanitiser under us. (An exact specifier in package.json is the
-    // stronger fix — out of this agent's file ownership, reported upstream.)
     const imported: unknown = await import("dompurify");
     const version =
       (imported as { version?: string }).version ??
       ((imported as { default?: { version?: string } }).default?.version ?? "");
-    expect(version).toBe("3.4.16");
+    expect(version).toBe("3.5.1");
   });
 });
